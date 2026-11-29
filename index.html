@@ -74,7 +74,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v18">
+<link rel="stylesheet" href="assets/styles.css?v19">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -214,86 +214,77 @@
     </div>
   </section>
 
-  <!-- BRANDS WORKED WITH
-       ─────────────────────────────────────────────────────────────────
-       TO ADD LOGOS: drop image files into /assets/brands/ and replace
-       each <span class="brands-item-name"> with an <img> element:
-         <img src="/assets/brands/zyn.svg" alt="ZYN" class="brands-logo" height="28">
-       Both SET A and SET B must be kept in sync for the loop to work.
-       ───────────────────────────────────────────────────────────────── -->
+  <!-- BRANDS WORKED WITH — ordered by brand scale; ZYN & IQOS anchor the end.
+       SET A + SET B must be pixel-identical for the CSS translateX(-50%) loop. -->
   <section class="brands-section" aria-label="Brands we have worked with">
     <p class="brands-eyebrow">Brands we've worked with</p>
     <div class="brands-track-wrap">
       <div class="brands-track" id="brandsTrack" aria-hidden="true">
         <!-- SET A -->
-        <div class="brands-item"><span class="brands-item-name">ZYN</span></div>
+        <div class="brands-item"><img src="assets/brands/booking.png" alt="Booking.com" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">IQOS</span></div>
+        <div class="brands-item"><img src="assets/brands/western-union.png" alt="Western Union" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Arca Planet</span></div>
+        <div class="brands-item"><img src="assets/brands/abbott.png" alt="Abbott" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Western Union</span></div>
+        <div class="brands-item"><img src="assets/brands/stellantis.png" alt="Stellantis" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">My11Circle</span></div>
+        <div class="brands-item"><img src="assets/brands/myntra.png" alt="Myntra" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Booking.com</span></div>
+        <div class="brands-item"><img src="assets/brands/kotak.png" alt="Kotak Mahindra Bank" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Kotak Mahindra Bank</span></div>
+        <div class="brands-item"><img src="assets/brands/absa.png" alt="ABSA" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Elcan Industries</span></div>
+        <div class="brands-item"><img src="assets/brands/groww.png" alt="Groww" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Remed Medical Management</span></div>
+        <div class="brands-item"><img src="assets/brands/my11circle.png" alt="My11Circle" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">BeepKart</span></div>
+        <div class="brands-item"><img src="assets/brands/prestige.png" alt="Prestige Group" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Stellantis</span></div>
+        <div class="brands-item"><img src="assets/brands/pierre-fabre.png" alt="Pierre Fabre" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Sobha Realty</span></div>
+        <div class="brands-item"><img src="assets/brands/beepkart.png" alt="BeepKart" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Prestige Group</span></div>
+        <div class="brands-item"><img src="assets/brands/arca-planet.png" alt="Arca Planet" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Abbott</span></div>
+        <div class="brands-item"><img src="assets/brands/elcan.png" alt="Elcan Industries" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">ABSA</span></div>
+        <div class="brands-item"><img src="assets/brands/zyn.png" alt="ZYN" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Myntra</span></div>
-        <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Groww</span></div>
+        <div class="brands-item"><img src="assets/brands/iqos.png" alt="IQOS" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
         <!-- SET B — exact duplicate for seamless infinite loop -->
-        <div class="brands-item"><span class="brands-item-name">ZYN</span></div>
+        <div class="brands-item"><img src="assets/brands/booking.png" alt="Booking.com" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">IQOS</span></div>
+        <div class="brands-item"><img src="assets/brands/western-union.png" alt="Western Union" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Arca Planet</span></div>
+        <div class="brands-item"><img src="assets/brands/abbott.png" alt="Abbott" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Western Union</span></div>
+        <div class="brands-item"><img src="assets/brands/stellantis.png" alt="Stellantis" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">My11Circle</span></div>
+        <div class="brands-item"><img src="assets/brands/myntra.png" alt="Myntra" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Booking.com</span></div>
+        <div class="brands-item"><img src="assets/brands/kotak.png" alt="Kotak Mahindra Bank" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Kotak Mahindra Bank</span></div>
+        <div class="brands-item"><img src="assets/brands/absa.png" alt="ABSA" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Elcan Industries</span></div>
+        <div class="brands-item"><img src="assets/brands/groww.png" alt="Groww" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Remed Medical Management</span></div>
+        <div class="brands-item"><img src="assets/brands/my11circle.png" alt="My11Circle" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">BeepKart</span></div>
+        <div class="brands-item"><img src="assets/brands/prestige.png" alt="Prestige Group" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Stellantis</span></div>
+        <div class="brands-item"><img src="assets/brands/pierre-fabre.png" alt="Pierre Fabre" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Sobha Realty</span></div>
+        <div class="brands-item"><img src="assets/brands/beepkart.png" alt="BeepKart" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Prestige Group</span></div>
+        <div class="brands-item"><img src="assets/brands/arca-planet.png" alt="Arca Planet" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Abbott</span></div>
+        <div class="brands-item"><img src="assets/brands/elcan.png" alt="Elcan Industries" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">ABSA</span></div>
+        <div class="brands-item"><img src="assets/brands/zyn.png" alt="ZYN" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Myntra</span></div>
-        <span class="brands-dot"></span>
-        <div class="brands-item"><span class="brands-item-name">Groww</span></div>
+        <div class="brands-item"><img src="assets/brands/iqos.png" alt="IQOS" class="brands-logo" loading="lazy"></div>
         <span class="brands-dot"></span>
       </div>
     </div>

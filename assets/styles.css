@@ -1816,16 +1816,21 @@
 .brands-item{
   display:flex;
   align-items:center;
-  gap:10px;
+  justify-content:center;
   flex-shrink:0;
-  opacity:.42;
-  transition:opacity .3s ease;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:10px;
+  padding:10px 20px;
+  opacity:.55;
+  transition:opacity .35s ease, background .35s ease;
   filter:grayscale(1);
 }
-.brands-item:hover{ opacity:.88; filter:grayscale(0); }
+.brands-item:hover{ opacity:1; filter:grayscale(0); background:rgba(255,255,255,.12); }
 .brands-item img{
-  height:26px;
+  height:32px;
   width:auto;
+  max-width:140px;
   display:block;
   object-fit:contain;
 }
@@ -1988,20 +1993,15 @@
   .process-head{ margin-bottom:36px; }
 }
 
-/* ---- BRANDS: LOGO IMAGE VARIANT + REDUCED MOTION ---- */
+/* ---- BRANDS: LOGO IMAGE DISPLAY + REDUCED MOTION ---- */
 .brands-logo{
-  height:28px;
+  height:32px;
   width:auto;
-  max-width:120px;
+  max-width:140px;
   object-fit:contain;
-  filter:grayscale(1);
-  opacity:.5;
-  transition:filter .3s, opacity .3s;
   display:block;
-}
-.brands-item:hover .brands-logo{
-  filter:grayscale(0);
-  opacity:1;
+  pointer-events:none;
+  user-select:none;
 }
 
 @media(prefers-reduced-motion:reduce){
