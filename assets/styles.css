@@ -1987,3 +1987,24 @@
 @media(max-width:640px){
   .process-head{ margin-bottom:36px; }
 }
+
+/* ---- BRANDS: LOGO IMAGE VARIANT + REDUCED MOTION ---- */
+.brands-logo{
+  height:28px;
+  width:auto;
+  max-width:120px;
+  object-fit:contain;
+  filter:grayscale(1);
+  opacity:.5;
+  transition:filter .3s, opacity .3s;
+  display:block;
+}
+.brands-item:hover .brands-logo{
+  filter:grayscale(0);
+  opacity:1;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .brands-track{ animation:none; }
+  .brands-track-wrap{ overflow-x:auto; mask-image:none; -webkit-mask-image:none; }
+}
