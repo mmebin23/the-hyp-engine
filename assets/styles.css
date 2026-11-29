@@ -1090,9 +1090,10 @@
     position:relative;
     border-radius:var(--neu-radius);
     overflow:hidden;
-    min-height:480px;
-    display:flex; align-items:flex-end;
+    min-height:400px;
+    display:flex; align-items:center;
     box-shadow:var(--neu-raised);
+    background:linear-gradient(160deg,#0A0A0A 0%,#141825 55%,#0d1018 100%);
   }
   .service-hero-photo.is-fullscreen{
     border-radius:0;
@@ -2022,3 +2023,8 @@
   .brands-track{ animation:none; }
   .brands-track-wrap{ overflow-x:auto; mask-image:none; -webkit-mask-image:none; }
 }
+
+
+/* ============================================================
+   v24 ADDITIONS — SERVICE HERO BACKGROUND GRADIENT
+   ============================================================ */
