@@ -1188,8 +1188,8 @@
   }
 
   .cro-dot{ transform-origin:center; transform-box:fill-box; opacity:0; }
-  .panel:hover .cro-dot-1, .motion-live .cro-dot-1{ animation:cro-flow 1.6s ease-in infinite; }
-  .panel:hover .cro-dot-2, .motion-live .cro-dot-2{ animation:cro-flow 1.6s ease-in infinite .8s; }
+  .panel:hover .cro-dot-1, .motion-live .cro-dot-1{ animation:cro-flow 1.6s ease-out infinite; }
+  .panel:hover .cro-dot-2, .motion-live .cro-dot-2{ animation:cro-flow 1.6s ease-out infinite .8s; }
   @keyframes cro-flow{
     0%{ opacity:0; transform:translateY(0); }
     10%{ opacity:1; }
@@ -2028,3 +2028,38 @@
 /* ============================================================
    v24 ADDITIONS — SERVICE HERO BACKGROUND GRADIENT
    ============================================================ */
+
+
+/* ============================================================
+   v25 — DESIGN-SKILL PASS (audit-ai-design-slop / review-animations)
+   ============================================================ */
+
+/* 1. Service card hierarchy: .panel-tag was unstyled (CSS targeted span.tag),
+      so the label read as body text. Style it as the intended mono kicker. */
+.panel .panel-tag{
+  display:block;
+  font-family:var(--mono); font-size:10.5px; font-weight:500;
+  letter-spacing:.1em; text-transform:uppercase;
+  color:var(--signal); opacity:.85;
+  margin-bottom:8px;
+}
+.panel h3{ margin:0 0 8px; font-size:19px; line-height:1.25; letter-spacing:-.005em; }
+.panel p{ color:var(--off-dim); font-size:14.5px; line-height:1.55; margin:0; }
+
+/* 2. Icon contrast: resting icons were steel-on-dark and nearly invisible */
+.panel .panel-icon{ color:var(--signal); }
+.panel .panel-icon svg{ width:22px; height:22px; }
+
+/* 3. Card motion: cursor-proximity 3D tilt replaced by a quiet 2px lift,
+      pointer devices only, ease-out, transform+opacity only. */
+.panel{ will-change:auto; transform-style:flat; transition:box-shadow .25s ease-out, transform .2s cubic-bezier(.23,1,.32,1); }
+@media (hover:hover) and (pointer:fine){
+  .panel:not(.more):hover, .manifesto-card:hover{ transform:translateY(-2px); }
+}
+@media (prefers-reduced-motion:reduce){
+  .panel:not(.more):hover, .manifesto-card:hover{ transform:none; }
+}
+
+/* 4. Floating Free Audit pill no longer covers the footer tagline */
+.foot-bottom{ padding-right:196px; }
+@media (max-width:720px){ .foot-bottom{ padding-right:0; padding-bottom:72px; } }

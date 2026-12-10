@@ -448,85 +448,14 @@
     resetHeroAutoAdvance();
   }
 
-  /* ---- 3D tilt on cursor proximity ---- */
+  /* ---- Card tilt removed in v25: replaced by a CSS 2px lift on hover (taste-skill rule: no tilt) ---- */
   const hoverCapableNow = window.matchMedia('(hover: hover)').matches && window.matchMedia('(pointer: fine)').matches;
-  if (!reduceMotion && hoverCapableNow){
-    const tiltTargets = Array.from(document.querySelectorAll('.panel:not(.more), .manifesto-card'));
-    const TILT_RADIUS = 220;
-    const MAX_TILT = 9;
-    const LIFT = 6;
-
-    let tiltRects = [];
-    function cacheTiltRects(){
-      tiltRects = tiltTargets.map(el => {
-        const r = el.getBoundingClientRect();
-        return { el: el, cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, h: r.height };
-      });
-    }
-    cacheTiltRects();
-    window.addEventListener('resize', cacheTiltRects);
-
-    let tiltIsScrolling = false;
-    let tiltScrollT = null;
-    window.addEventListener('scroll', () => {
-      tiltIsScrolling = true;
-      clearTimeout(tiltScrollT);
-      tiltScrollT = setTimeout(() => {
-        cacheTiltRects();
-        tiltIsScrolling = false;
-      }, 150);
-    }, { passive: true });
-
-    let tiltMouseX = -9999, tiltMouseY = -9999;
-    let tiltRunning = false;
-    let tiltIdleTimer = null;
-
-    function startTiltLoop(){
-      if (tiltRunning) return;
-      tiltRunning = true;
-      requestAnimationFrame(tiltLoop);
-    }
-
-    window.addEventListener('mousemove', (e) => {
-      tiltMouseX = e.clientX; tiltMouseY = e.clientY;
-      startTiltLoop();
-      clearTimeout(tiltIdleTimer);
-      tiltIdleTimer = setTimeout(() => { tiltRunning = false; }, 300);
-    }, { passive: true });
-
-    function tiltLoop(){
-      if (!tiltRunning) return;
-      if (tiltIsScrolling){
-        tiltRects.forEach(item => {
-          if (item.el.style.transform) item.el.style.transform = '';
-        });
-        requestAnimationFrame(tiltLoop);
-        return;
-      }
-      tiltRects.forEach(item => {
-        const dx = tiltMouseX - item.cx;
-        const dy = tiltMouseY - item.cy;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < TILT_RADIUS){
-          const strength = 1 - dist / TILT_RADIUS;
-          const rotateY = (dx / (item.w / 2)) * MAX_TILT * strength;
-          const rotateX = -(dy / (item.h / 2)) * MAX_TILT * strength;
-          const lift = -LIFT * strength;
-          item.el.style.transform =
-            'perspective(900px) translateY(' + lift.toFixed(1) + 'px) ' +
-            'rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg)';
-        } else if (item.el.style.transform){
-          item.el.style.transform = '';
-        }
-      });
-      requestAnimationFrame(tiltLoop);
-    }
-  }
 
   /* ---- Click spark burst ---- */
   if (!reduceMotion && hoverCapableNow){
     const SPARK_COLORS = ['#7FD4FF', '#00A8E8'];
     document.addEventListener('click', (e) => {
+      if (!e.target.closest('.btn, .float-cta, button.cta-btn, .nav-cta')) return; /* sparks only on actions, not every click */
       const count = 6;
       for (let i = 0; i < count; i++){
         const spark = document.createElement('span');
