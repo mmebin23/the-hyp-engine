@@ -2143,3 +2143,75 @@
   .js .about-label::before, .js .eyebrow::before{ transform:none; transition:none; }
 }
 @media (hover:none){ .fx-light{ display:none; } }
+
+
+/* ============================================================
+   v27 — PROFESSIONAL POLISH: service pages
+   ============================================================ */
+
+/* Hero: one aligned, full-width band instead of a card beside an empty block */
+.service-hero-photo{
+  border-radius:0; box-shadow:none; min-height:0; width:100%;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  background:
+    radial-gradient(55% 140% at 88% -10%, rgba(0,168,232,.18), transparent 62%),
+    radial-gradient(40% 100% at 100% 110%, rgba(255,150,60,.08), transparent 60%),
+    linear-gradient(180deg,#0d1018 0%,#0A0A0A 100%);
+}
+.service-hero-scrim{ display:none; }
+.service-hero-photo .wrap{ width:100%; }
+.service-hero-content{ padding:64px 0 72px; max-width:760px; }
+.service-hero-content h1{ letter-spacing:-.015em; text-wrap:balance; }
+.service-hero-content .lede{ max-width:60ch; }
+main > .hero{ margin-top:0; }
+.breadcrumb-nav{ padding-bottom:20px; }
+
+/* Body: left-aligned reading column on the same edge as the hero, audit card on the right */
+.svc-body{ max-width:1240px !important; display:grid; grid-template-columns:minmax(0,760px) 1fr; column-gap:72px; align-items:start; }
+.svc-body > *:not(.svc-aside){ grid-column:1; }
+.svc-aside{
+  grid-column:2; grid-row:1 / span 8; position:sticky; top:112px; align-self:start;
+  max-width:320px; justify-self:end; padding:26px 24px 24px;
+  background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--neu-radius);
+  box-shadow:0 10px 32px rgba(0,0,0,.3), inset 0 1px 1px rgba(255,255,255,.08);
+}
+.svc-aside .eyebrow{ margin:0 0 10px; }
+.svc-aside h3{ font-family:var(--display); font-size:20px; line-height:1.25; margin:0 0 10px; color:var(--off); }
+.svc-aside p:not(.eyebrow){ font-size:14.5px; line-height:1.6; color:var(--off-dim); margin:0 0 20px; }
+.svc-aside .btn{ width:100%; justify-content:center; }
+@media (max-width:1100px){
+  .svc-body{ display:block; }
+  .svc-aside{ position:static; max-width:none; margin:0 0 40px; }
+}
+
+.svc-def{
+  font-size:15px; line-height:1.7; color:var(--off-dim);
+  padding-left:18px; border-left:2px solid rgba(127,212,255,.35); margin:0 0 56px;
+}
+.service-section{ margin:0 0 52px; }
+.service-section h2{ font-family:var(--display); font-size:clamp(22px,2.3vw,28px); line-height:1.2; letter-spacing:-.01em; margin:0 0 16px; }
+.service-section p{ font-size:16.5px; line-height:1.75; color:rgba(245,243,238,.8); margin:0 0 18px; max-width:68ch; }
+.service-section p:last-child{ margin-bottom:0; }
+
+/* FAQ + related + CTA on service pages: same left edge, tighter headings */
+main .faq .wrap[style*="max-width:760px"]{ max-width:1240px !important; }
+main .faq .section-head, main .faq .faq-list{ max-width:760px; }
+main .faq .section-head{ margin-bottom:0; display:block; }
+main .faq .section-head h2{ font-size:clamp(26px,3vw,36px); margin:8px 0 0; }
+main .faq .faq-list{ margin-top:28px !important; }
+.faq-q span:first-child{ font-size:16.5px; }
+.faq-a p{ line-height:1.7; }
+.related-grid .panel{ min-height:0; }
+.cta .btn{ letter-spacing:.06em; }
+@media (max-width:560px){
+  .service-hero-content{ padding:40px 0 48px; }
+  .service-section{ margin-bottom:40px; }
+}
+
+/* v27b: related-section header stacks and aligns left on service pages */
+main .related .section-head, main section:has(.related-grid) .section-head{ display:block; text-align:left; margin-bottom:32px; }
+main section:has(.related-grid) .section-head h2{ margin:8px 0 0; text-align:left; font-size:clamp(26px,3vw,36px); }
+
+/* v27c: card content starts at the top so tags and titles align across a row */
+.panel:not(.more){ justify-content:flex-start; }
+.panel:not(.more) .panel-icon{ margin-bottom:18px; }
